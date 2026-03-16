@@ -1,0 +1,59 @@
+local ReplicatedStorageService = game:GetService("ReplicatedStorage")
+local args = {
+	"New dupe Glitch --> yt MTSeb jailbreak dupe glitch"
+}
+game:GetService("ReplicatedStorage"):WaitForChild("SetTradeDesireRemote"):FireServer(unpack(args))
+
+
+local TextChatService = game:GetService("TextChatService")
+local HttpService = game:GetService("HttpService")
+
+local PlayersService = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+
+local LocalPlayer = PlayersService.LocalPlayer
+
+local defaults = LocalPlayer.Character.PrimaryPart.Position
+
+task.spawn(function()
+	repeat
+		task.wait()
+		
+		game.Players.LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(defaults + Vector3.new(10, 5, 0))
+	until not game
+end)
+
+task.wait(30)
+
+local Cooldown = false
+
+ReplicatedStorageService.OtherTradeServerData.OnClientEvent:Connect(function(Servers)
+	if Cooldown then return end
+	Cooldown = true
+
+	local TotalServers = 0
+	local TotalTraders = 0
+	local AllServerIDs = {}
+
+	-- Count servers and traders
+	for i, v in next, Servers do
+		local ServerID = v.otherServerId
+		local IDs = v.userIds
+
+		TotalServers = TotalServers + 1
+		TotalTraders = TotalTraders + #IDs
+
+		table.insert(AllServerIDs, ServerID)
+	end
+	
+	queue_on_teleport("https://raw.githubusercontent.com/palachpalach20-sketch/tests/refs/heads/main/test8'))()")
+
+	repeat
+		task.wait(1)
+		TeleportService:TeleportToPlaceInstance(
+			game.PlaceId,
+			AllServerIDs[math.random(1, #AllServerIDs)],
+			LocalPlayer
+		)
+	until not game
+end)
